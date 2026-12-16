@@ -10,7 +10,7 @@
 - [画像生成の記録](IMAGE_PROMPTS.md)に画像の保存先とプロンプトを記載。実在の担当者を誤認させないため、スタッフ欄は手技写真を使用。ブランド表示は両手とハートを描いた背景透過のロゴ画像。
 - [事例データ](src/data/images.ts)の cases が空のとき、施術事例は非表示。掲載可能な比較写真は src/assets/line_oa_chat_261216_末尾番号.jpg 形式で置き、image に末尾番号、treatment に施術名、conditions に回数・期間など、source に出典を登録する。
 - [メニュー](src/data/menu.ts)は人気順位や効果の断定を避けた掲載文。下記の提供原稿を保持。
-- 公開先が決まったらビルド環境の PUBLIC_SITE_URL にトップの絶対URL（末尾 / 付き）を設定するか、astro.config.mjs の site を指定。canonical、OGP絶対URL、構造化データ、サイトマップ、robots.txt に反映。未設定時はドメインを仮定しない。OGP写真はAstroで共有写真142230から生成。
+- 公開URLは [https://salon-fuwari.pages.dev/](https://salon-fuwari.pages.dev/) を [astro.config.mjs](astro.config.mjs) の site に設定。canonical、OGPの絶対URL、構造化データ、サイトマップ、robots.txt がこの設定を参照する。OGP写真はAstroで共有写真142230から生成。存在しないURLには [404ページ](src/pages/404.astro) を使用。
 
 - [店舗情報・予約](#shop) ／ [施術料金](#menu) ／ [共有原稿・注意事項](#copy)
 - [デザイン](#design) ／ [全18セクション](#sections) ／ [画像計画](#images)

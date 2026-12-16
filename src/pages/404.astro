@@ -1,0 +1,27 @@
+---
+import logo from '../assets/generated/fuwari-logo-tagline.png'
+import '../styles/global.css'
+---
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex"/>
+  <link rel="icon" href="/favicon.png" type="image/png"/>
+  <title>ページが見つかりません｜fuwari</title>
+</head>
+<body>
+  <main class="wrap center section">
+    <img class="not-found-logo" src={logo.src} width={logo.width} height={logo.height} alt="fuwari" />
+    <h1>ページが見つかりません</h1>
+    <p>お探しのページは移動または削除された可能性があります。</p>
+    <a class="button button-compact" href="/">トップページへ戻る</a>
+  </main>
+</body>
+</html>
+<style>
+  .not-found-logo{width:min(52vw,220px);margin:0 auto 32px;object-fit:contain}
+  h1{font-size:clamp(23px,5vw,38px);margin-bottom:16px}
+  .button{margin-top:24px}
+</style>
