@@ -3,9 +3,26 @@ import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const page = document.documentElement
+const hasLoader = page.hasAttribute('data-page-loading')
+const minimumLoadingTime = 1400
+const heroImageDeadline = 2300
+const wait = (duration:number)=>new Promise<void>(resolve=>window.setTimeout(resolve,duration))
+const pageReveal = hasLoader
+  ? Promise.all([
+      wait(Math.max(0,minimumLoadingTime-performance.now())),
+      Promise.race([
+        document.querySelector<HTMLImageElement>('.slides img')?.decode().catch(()=>{}) ?? Promise.resolve(),
+        wait(Math.max(0,heroImageDeadline-performance.now())),
+      ]),
+    ]).then(()=>page.removeAttribute('data-page-loading'))
+  : Promise.resolve()
+
 const media = gsap.matchMedia()
 media.add('(prefers-reduced-motion: no-preference)',()=>{
-  gsap.timeline({defaults:{ease:'power2.out'}})
+  let active = true
+  const entranceTimeline = hasLoader && gsap.timeline({paused:true,defaults:{ease:'power2.out'}})
     .from('header .brand',{opacity:0,y:-5,duration:.65})
     .from('.visual',{opacity:0,duration:1.05},.08)
     .from('.hero-copy > .kicker, h1 span, .hero-copy .lead, .hero-copy .button',
@@ -13,6 +30,9 @@ media.add('(prefers-reduced-motion: no-preference)',()=>{
     .fromTo('.sprig',
       {opacity:0,'--sprig-angle':'-3deg'},
       {opacity:1,'--sprig-angle':'8deg',duration:1.5,ease:'sine.out'},.4)
+  if (entranceTimeline) {
+    void pageReveal.then(()=>{if (active) entranceTimeline.play()})
+  }
 
   const entrance = (trigger:Element)=>({trigger,start:'top 92%',once:true})
   document.querySelectorAll('.rise').forEach(el=>{
@@ -30,6 +50,7 @@ media.add('(prefers-reduced-motion: no-preference)',()=>{
   gsap.fromTo('.steps',{'--progress':0},{'--progress':1,ease:'none',
     scrollTrigger:{trigger:'.steps',start:'top 85%',end:'bottom 55%',scrub:.4}})
   document.fonts.ready.then(()=>ScrollTrigger.refresh())
+  return ()=>{active = false}
 })
 
 media.add('(prefers-reduced-motion: no-preference) and (pointer:fine)',()=>{

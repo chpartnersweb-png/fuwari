@@ -2,6 +2,7 @@
 import {getImage} from 'astro:assets'
 import {photo} from '../data/images'
 import {hours,map,salon} from '../data/salon'
+import logo from '../assets/generated/fuwari-logo-tagline.png'
 import 'lenis/dist/lenis.css'
 import '../styles/global.css'
 import '../styles/hero.css'
@@ -27,6 +28,16 @@ const schema = {
   <title>{title}</title>
   <meta name="description" content={description}/>
   <meta name="theme-color" content="#fcfaf7"/>
+  <script is:inline>
+    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const root = document.documentElement
+      root.setAttribute('data-page-loading','')
+      window.setTimeout(() => root.removeAttribute('data-page-loading'), 2800)
+      window.addEventListener('pageshow', event => {
+        if (event.persisted) root.removeAttribute('data-page-loading')
+      })
+    }
+  </script>
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"/>
   <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48"/>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
@@ -53,6 +64,12 @@ const schema = {
   </noscript>
 </head>
 <body id="top">
+  <div class="page-loader" aria-hidden="true">
+    <div class="page-loader-content">
+      <img src={logo.src} width={logo.width} height={logo.height} alt="" />
+      <span class="page-loader-line"></span>
+    </div>
+  </div>
   <slot/>
   <script>
     import '../scripts/interface'
