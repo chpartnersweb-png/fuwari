@@ -1,3 +1,7 @@
+## fuwari
+
+サイト制作・修正の前に [制作計画・共有原稿](PROJECT_PLAN.md) を参照し、最新のユーザー指示を優先してください。
+
 ## Development
 
 When starting the dev server, use background mode:

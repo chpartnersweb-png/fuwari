@@ -1,0 +1,65 @@
+---
+import Photo from './Photo.astro'
+import {salon} from '../data/salon'
+import {cases,photo} from '../data/images'
+
+const facialSteps = [
+  {title:'クレンジング・洗顔', description:'メイクや汚れを落とし、美容成分を導入する前にお肌を整えます。'},
+  {title:'温感トリートメント', description:'お肌を温めながら、電気パルスを用いて美容成分を導入します。'},
+  {title:'冷感トリートメント', description:'温感ケアの後に機器の冷却機能を使い、お肌をひんやりと整えます。'},
+  {title:'仕上げケア', description:'ローションやクリームなどでお肌を保湿し、仕上げます。'},
+]
+---
+<section id="facial" class="section blush">
+  <Photo id="serum-texture" class="backdrop" sizes="100vw"/>
+  <div class="wrap">
+    <div class="center rise">
+      <p class="label">Special Facial Care</p>
+      <h2>「最近キレイになった？」<br/>そんなひと言が、嬉しくなる素肌へ。</h2>
+      <p>40代からの本格エイジングケア。<br/>年齢に合わせたお手入れを、今日から。</p>
+    </div>
+    <div class="split special">
+      <div class="layered"><Photo id="142131" class="reveal" alt="頬にエレクトロポレーションの機器を当てる様子"/><Photo id="serum-drop" class="inset"/></div>
+      <div class="rise">
+        <em>Electroporation</em><h3>針を使わないフェイシャル、<br/>エレクトロポレーション。</h3>
+        <p>電気パルスを使って美容成分を導入するトリートメントです。お肌の状態を見ながら、お顔まわりのこりをほぐす手技を組み合わせます。</p>
+      </div>
+    </div>
+    <section class="facial-flow rise">
+      <h3>エレクトロポレーションの施術の流れ</h3>
+      <p class="facial-flow-note">施術の流れの一例をご紹介します。</p>
+      <ol class="facial-steps">
+        {facialSteps.map(({title,description},index)=>(
+          <li>
+            <span class="facial-step-number" aria-hidden="true">{String(index+1).padStart(2,'0')}</span>
+            <div>
+              <h4>{title}</h4>
+              <p>{description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <div class="facial-details rise">
+      <h3>お悩みに合わせて選ぶ美容成分</h3>
+      <p>ヒト幹細胞培養液とエクソソームに、明るい印象を目指す方には白玉注射成分を。ハリのある引き締まった印象を目指す方には、DMAEを組み合わせます。</p>
+      <details class="facial-method">
+        <summary>イオン導入や超音波との違い</summary>
+        <div class="facial-method-body">
+          <p>イオン導入は微弱な電流を使い、超音波による導入は振動を利用します。fuwariのエレクトロポレーションは、電気パルスを用いる方式です。</p>
+        </div>
+      </details>
+    </div>
+    <div class="award center rise">
+      <em>Grand Prix</em><h3>{salon.award.split(' 全国')[0]}<br/>全国グランプリ受賞</h3>
+      <a class="button" href={salon.web}>フェイシャルを予約する</a>
+    </div>
+  </div>
+</section>
+{cases.length > 0 && <section class="wrap section center">
+  <p class="label">Before & After</p><h2>施術事例のご紹介</h2>
+  <div class="rail">{cases.map(item=><figure>
+    <a href={photo(item.image).src} target="_blank" rel="noopener"><Photo id={item.image} alt={item.treatment+' 施術前後の比較を拡大'}/></a>
+    <figcaption>{item.treatment}　{item.conditions}<br/>出典　{item.source}</figcaption>
+  </figure>)}</div><p>施術による変化には個人差があります。</p>
+</section>}

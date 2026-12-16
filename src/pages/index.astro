@@ -1,16 +1,21 @@
 ---
+import Layout from '../layouts/Layout.astro'
+import Header from '../components/Header.astro'
+import Hero from '../components/Hero.astro'
+import About from '../components/About.astro'
+import Facial from '../components/Facial.astro'
+import TreatmentMenu from '../components/TreatmentMenu.astro'
+import Visit from '../components/Visit.astro'
+import Contact from '../components/Contact.astro'
 ---
-
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <Header/>
+  <main>
+    <Hero/>
+    <About/>
+    <Facial/>
+    <TreatmentMenu/>
+    <Visit/>
+  </main>
+  <Contact/>
+</Layout>

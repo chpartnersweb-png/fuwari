@@ -1,0 +1,30 @@
+---
+import {menu} from '../data/menu'
+import {salon} from '../data/salon'
+import Booking from './Booking.astro'
+import Photo from './Photo.astro'
+import Icon from './Icon.astro'
+---
+<section id="menu" class="wrap section">
+  <div class="center rise">
+    <p class="label">Treatment Menu</p><h2>今のあなたに、必要なケアを。</h2>
+    <p class="note">記載の価格はすべて「ご新規様・ホットペッパービューティークーポン利用価格（税込）」です。<br/>ホットペッパー未登録の方も、HP・LINEからのご予約で同価格にてご案内しております。</p>
+  </div>
+  <nav class="tabs" aria-label="メニューの種類">{menu.map(({id},i)=><a href={'#'+id}>{['フェイシャル','アロマ','ヘッドスパ','整体'][i]}<span>↓</span></a>)}</nav>
+  {menu.map(({id,title,image,en,intro,courses},i)=>
+    <article class="split alternating treatment" id={id}>
+      <div class="reveal"><Photo id={image} alt={title+(id==='body'?'のイメージ':'の施術風景')}/>{id==='aroma' && <Photo id="aroma-still-life" class="detail"/>}</div>
+      <div class="rise"><em>0{i+1}　{en}</em><h3>{title}</h3><p>{intro}</p>
+        <dl>{courses.map(([time,description,price])=><div>
+          <dt><b>{time}分</b>{description}</dt><dd>{price.toLocaleString('ja-JP')}<small>円</small></dd>
+        </div>)}</dl>
+        <a class="button button-compact availability" href={salon.web} aria-label={title+'の空き状況を確認する'}>
+          <Icon name="calendar"/>空き状況を確認する
+        </a>
+      </div>
+    </article>)}
+</section>
+<aside class="banner center">
+  <Photo id="botanical" class="backdrop" sizes="100vw"/>
+  <div class="rise"><h3>どのメニューが合うか迷っている方も、<br/>お気軽にご相談ください。</h3><Booking/></div>
+</aside>

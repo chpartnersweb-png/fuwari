@@ -1,0 +1,49 @@
+---
+import {salon,tel,nav,hours,map} from '../data/salon'
+import {faq} from '../data/faq'
+import Booking from './Booking.astro'
+import Icon from './Icon.astro'
+import Brand from './Brand.astro'
+import Photo from './Photo.astro'
+---
+<section id="faq" class="section wrap">
+  <div class="center rise"><p class="label">FAQ</p><h2>よくあるご質問</h2></div>
+  {faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}
+  <Booking/>
+</section>
+<section class="mist section" id="access">
+  <div class="wrap split">
+    <div class="rise">
+      <p class="label">Access</p><h2>サロンへのアクセス</h2>
+      <h3>{salon.name}</h3>
+      <p>〒{salon.zip} {salon.street}<br/>{salon.room}<br/>{salon.station}</p>
+      <a class="phone" href={tel}>{salon.phone}</a>
+      <table><caption>営業時間　／　不定休</caption>
+        <tbody>{hours.map(([day,_,from,to])=><tr><th scope="row">{day}曜日</th><td>{from} 〜 {to}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <div><iframe title="fuwari 周辺地図" src={map+'&z=17&output=embed'} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <a class="button button-compact map-button" href={map}><Icon name="pin"/>Google Mapで開く</a>
+    </div>
+  </div>
+</section>
+<section class="section center" id="reserve">
+  <Photo id="reservation-bg" class="backdrop drift" sizes="100vw"/>
+  <div class="rise"><p class="label">Reservation</p>
+    <h2>毎日を頑張るあなたに、<br/>ふわりと軽くなるご褒美を。</h2>
+    <p>お身体のことも、お肌のことも。<br/>まずはお気軽にご相談ください。</p>
+    <Booking/><small>WEB予約はHot Pepper Beautyへ移動します</small>
+    <a class="phone" href={tel}>Tel. {salon.phone}</a>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <Brand/>
+    <a class="up" href="#top" aria-label="ページ上部へ"><Icon name="arrow"/></a>
+    <p>{salon.name}<br/>〒{salon.zip} {salon.street} {salon.room}<br/><a class="phone-inline" href={tel}>{salon.phone}</a></p>
+    <nav aria-label="フッター">{nav.map(([id,label])=><a href={'#'+id}>{label}</a>)}</nav>
+    <nav aria-label="SNSとご予約"><a href={salon.instagram}><Icon name="insta"/> Instagram</a><a href={salon.line}>LINE</a><a href={salon.web}>Hot Pepper Beauty</a></nav>
+    <small>© fuwari Relax & Beauty Salon</small>
+  </div>
+</footer>
+<div class="mobile-bar"><a href={salon.line}><Icon name="line"/>LINEで相談</a><a href={salon.web}><Icon name="calendar"/>WEB予約</a></div>

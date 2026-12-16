@@ -1,0 +1,63 @@
+:root{
+  --paper:#fcfaf7;--ink:#514a46;--rose:#8d625f;--accent:#ab7c74;--line:#d9d1ca;
+  --mist:#f4f1ed;--jp:"Shippori Mincho","Yu Mincho",serif;--en:"Cormorant Garamond",Georgia,serif;
+  --head:clamp(84px,7vw,108px);--space:clamp(110px,10vw,166px)
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--head)}
+body,h1,h2,h3,p,ol,ul,figure,dl,dd{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/2 "Yu Gothic Medium","Hiragino Kaku Gothic ProN",sans-serif;letter-spacing:.055em;overflow-wrap:anywhere}
+h1,h2,h3,strong,em,b,th{font-weight:400}
+h1,h2,h3,.button,summary{font-family:var(--jp)}
+h2{font-size:clamp(30px,2.65vw,44px);line-height:1.7;letter-spacing:.08em;margin-bottom:1em;text-wrap:balance}
+h3{font-size:clamp(21px,1.8vw,30px);line-height:1.65;margin-bottom:.75em}
+p+p{margin-top:1.25em}
+a{color:inherit;text-decoration:none;transition:color .3s,opacity .3s,background .3s}
+a:hover{color:var(--rose)}
+button{color:inherit;background:none;font:inherit;border:0;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
+img{display:block;max-width:100%;width:100%;height:auto;object-fit:cover}
+.icon{width:1.4em;height:1.4em;vertical-align:middle;flex:none}
+.wrap{width:min(86%,1200px);margin:auto}
+.section{padding-block:var(--space)}
+.center{text-align:center}
+.mist{background:var(--mist)}
+.label,em{font:italic 500 clamp(23px,2vw,32px)/1.1 var(--en);color:var(--rose)}
+.label{font-size:clamp(56px,5.5vw,94px);letter-spacing:-.035em;color:var(--accent);margin-bottom:26px}
+em+h3{margin-top:.6em}
+.split,.pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%}
+.split>*,.pair>*{min-width:0}
+.alternating:nth-of-type(even)>:first-child{order:2}
+.note{font-size:14px}
+.actions,.button,.text-link,.arrows,.arrows button,.up{display:inline-flex;align-items:center;justify-content:center}
+.actions{display:flex;gap:16px;margin:36px auto 0}
+.button{gap:16px;background:var(--rose);color:#fff;padding:0 30px;min-height:60px;border-radius:60px;letter-spacing:.1em;font-size:16px;line-height:1.4}
+.button.button-compact{min-height:48px;gap:11px;font-size:14px;padding-inline:24px}
+.button:hover{background:#724946;color:white}
+.button.pale{background:var(--paper);color:var(--rose);box-shadow:inset 0 0 0 1px var(--rose)}
+.button.pale:hover{background:#f6e8e6}
+.button .icon:last-child{width:17px}
+.button .icon:last-child,.text-link .icon{transition:transform .3s}
+.button:hover .icon:last-child,.text-link:hover .icon{transform:translateX(4px)}
+.text-link{gap:20px;border-bottom:1px solid var(--accent);margin-top:24px;font:500 16px/2.4 var(--jp);color:var(--rose)}
+.backdrop{position:absolute;inset:0;height:100%;z-index:-1;pointer-events:none}
+.arrows{gap:12px;margin-top:32px;display:flex;justify-content:start}
+.arrows button,.up{width:48px;height:48px;border:1px solid var(--accent);border-radius:50%;color:var(--rose)}
+.arrows button:first-child{transform:rotate(180deg)}
+.arrows button:hover,.up:hover{color:#fff;background:var(--rose)}
+@media(max-width:1000px){
+  .wrap{width:90%}.split,.pair{gap:5%}body{font-size:15px}.desktop{display:none}
+}
+@media(max-width:760px){
+  :root{--head:72px;--space:80px;--mobile-booking-height:calc(56px + env(safe-area-inset-bottom))}
+  .wrap{width:calc(100% - 44px)}
+  .split,.pair{grid-template-columns:1fr;gap:36px}
+  .alternating:nth-of-type(even)>:first-child{order:0}
+  .label{font-size:clamp(42px,11vw,58px);margin-bottom:18px}
+  h2{font-size:clamp(22px,5.75vw,30px);letter-spacing:.035em}
+  h3{font-size:21px}
+  .actions{flex-direction:column;width:min(100%,316px);gap:12px}
+  .button{min-height:54px;font-size:15px;padding-inline:21px}
+  .note{font-size:13px;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,26 @@
+---
+import {nav,salon,hours} from '../data/salon'
+import Brand from './Brand.astro'
+import Icon from './Icon.astro'
+import Booking from './Booking.astro'
+---
+<header>
+  <Brand/>
+  <nav aria-label="メイン">{nav.map(([id,text])=><a href={'#'+id}>{text}</a>)}</nav>
+  <a class="social" href={salon.instagram} aria-label="Instagram"><Icon name="insta"/></a>
+  <a class="button button-compact" href="#reserve"><Icon name="calendar"/>ご予約・ご相談</a>
+  <button type="button" class="hamburger" aria-label="メニューを開く" aria-controls="drawer" aria-haspopup="dialog" aria-expanded="false">
+    <span class="hamburger-labels" aria-hidden="true"><span>Menu</span><span>閉じる</span></span>
+    <span class="hamburger-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+</header>
+<dialog id="drawer" aria-label="サイトメニュー" data-lenis-prevent>
+  <div class="drawer-top"></div>
+  <div class="drawer-content">
+    <nav aria-label="スマートフォン">{nav.map(([id,text])=><a href={'#'+id}>{text}<Icon name="arrow"/></a>)}</nav>
+    <Booking/>
+    <p>営業時間　不定休</p>
+    <div class="times">{hours.map(([d,_,a,b])=><small>{d}　{a}〜{b}</small>)}</div>
+    <a href={salon.instagram}><Icon name="insta"/> Instagram</a>
+  </div>
+</dialog>

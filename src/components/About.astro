@@ -1,0 +1,38 @@
+---
+import Photo from './Photo.astro'
+import Icon from './Icon.astro'
+const concerns = [
+ ['142154','Body Care','お身体','肩こり、腰痛、慢性的な疲労、むくみ、骨盤の歪み、自律神経の乱れ、全身の疲れ、スマホ首や眼精疲労','#aroma','ボディ'],
+ ['142220','Facial Care','お肌','シミ、しわ、たるみ、ほうれい線、くすみ、ニキビ、乾燥、肌荒れ、年齢とともに変わってきた肌のハリ','#face','フェイシャル']
+]
+const reasons = [
+ ['142145','施術歴13年以上の手にお任せを','家事や育児、お仕事で溜まった疲れやコリ。経験を重ねた3名のスタッフが、手のひらでお身体の張りを確かめながらほぐします。'],
+ ['facial-woman','フェイシャル全国グランプリ受賞','エレクトロポレーションのビフォーアフターコンテストで全国グランプリを受賞。ハリやくすみなど、年齢とともに変化するお肌のご相談も承ります。'],
+ ['shoulder-care','その日のあなたに合わせた施術','「今日は特に肩がつらい」「肌の乾燥が気になる」。そんなひと言から、重点的にケアする場所や力加減を一緒に決めていきます。'],
+ ['142218','お子様と通えるプライベートサロン','狛江駅北口から歩いて3分。ベッドは1台だけです。お子様連れの方も、お仕事帰りの方も。曜日によって夜22:30までお迎えしています。']
+]
+---
+<section class="concept wrap section split" id="concept">
+  <div class="layered"><div class="arch"><Photo id="142207" alt="ベッドとドレッサーのある施術室" class="drift"/></div><Photo id="142141" alt="ガラスのカップに注いだウェルカムドリンク" class="inset"/></div>
+  <div class="rise">
+    <p class="label">Concept</p>
+    <h2>心も、身体も、<br/>ふわっと軽く。</h2>
+    <p>「お帰りになる時、心も身体も<br/>“ふわっと”軽くなっていただきたい。」</p>
+    <p>そんな想いを込めて、サロンの名前を<br/>『fuwari』と名付けました。</p>
+    <p>家事や育児、お仕事に追われる毎日の中で、<br/>自分自身を労わる時間を、少しだけ。</p>
+    <p>お一人おひとりのお身体とお肌に寄り添い、<br/>その日のあなたに合わせたオーダーメイドの施術を<br class="desktop"/>心を込めてお届けします。</p>
+  </div>
+</section>
+<section class="section mist">
+  <div class="wrap">
+    <div class="center rise"><p class="label">Your Concerns</p><h2>こんなお悩みはありませんか？</h2></div>
+    <div class="pair">{concerns.map(([id,en,part,description,url,category])=>
+      <article class="rise"><Photo id={id}/><h3>{part}のお悩み <em>{en}</em></h3><p>{description}</p><a class="text-link" href={url}>{category}メニューを見る <Icon name="arrow"/></a></article>)}</div>
+  </div>
+</section>
+<section class="section wrap reasons">
+  <div class="center rise"><p class="label">Why fuwari</p><h2>大切なあなたの時間を、<br/>安心してお任せいただくために。</h2></div>
+  {reasons.map(([id,title,body],i)=><article class="split alternating">
+    <Photo id={id} class="reveal"/><div class="rise"><em>Reason　0{i+1}</em><h3>{title}</h3><p>{body}</p></div>
+  </article>)}
+</section>

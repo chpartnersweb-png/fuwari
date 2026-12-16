@@ -1,0 +1,40 @@
+---
+import Photo from './Photo.astro'
+import Icon from './Icon.astro'
+const slides = [['142230','背中のアロマトリートメント'],['142131','エレクトロポレーションの施術'],['142207','狛江のプライベートサロン fuwariの内観']]
+const info = [
+  ['pin','狛江駅 北口より','徒歩3分','#access'],
+  ['bed','ベッド1台の','プライベート空間','#salon'],
+  ['kids','お子様連れ','歓迎','#kids'],
+  ['moon','曜日により夜','22:30まで営業','#access'],
+] as const
+---
+<section class="hero" aria-label="fuwariのご紹介">
+  <Photo id="concept-light" class="light" sizes="55vw"/>
+  <div class="visual">
+    <div class="slides">
+      {slides.map(([id,alt],i)=><Photo id={id} alt={alt} priority={i===0} sizes="(max-width:760px) 100vw, 65vw"/>)}
+    </div>
+    <div class="controls" hidden>
+      <span class="count">01</span><span class="meter"><i></i></span>03
+      <button aria-label="前の写真" class="prev"><Icon name="arrow"/></button>
+      <button aria-label="次の写真" class="next"><Icon name="arrow"/></button>
+      <button class="pause" aria-label="自動再生を停止"><span></span></button>
+    </div>
+  </div>
+  <div class="hero-copy">
+    <p class="kicker">Relaxation <em>&</em> Beauty Salon</p>
+    <h1><span>ふわっと、軽く。</span><span>わたしに戻る時間。</span></h1>
+    <p class="lead">毎日を頑張るあなたへ。<br/>溜まったお疲れも、お肌のお悩みも、<br/>施術歴13年以上の熟練スタッフにお任せください。</p>
+    <a class="button" href="#reserve">ご予約はこちら <Icon name="arrow"/></a>
+  </div>
+  <a class="scroll" href="#info">Scroll</a>
+  <svg class="sprig" viewBox="0 0 180 212" fill="none" stroke="currentColor" aria-hidden="true">
+    <path d="M10 220Q89 156 114 35M67 154Q32 117 34 77M51 177Q102 129 147 128M86 115Q78 71 62 45M94 93Q120 82 143 49"/>
+    {[[114,35,18],[105,59,-13],[99,83,44],[62,45,-21],[73,70,-53],[83,94,-4],[35,82,-12],[40,110,-54],[49,126,7],[143,49,32],[120,75,65],[147,128,64],[113,136,90],[97,145,37],[78,158,104]].map(([x,y,a])=>
+      <g transform={'translate('+x+' '+y+') rotate('+a+')'}><path d="M0 0Q-12-13 0-31Q13-14 0 0ZM0 0Q2-14 0-25"/></g>)}
+  </svg>
+</section>
+<div id="info" class="highlights wrap">
+  {info.map(([icon,small,big,url])=><a href={url}><Icon name={icon}/><span>{small}<strong>{big}</strong></span></a>)}
+</div>

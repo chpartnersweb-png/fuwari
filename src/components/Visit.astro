@@ -1,0 +1,55 @@
+---
+import Photo from './Photo.astro'
+import Icon from './Icon.astro'
+import {salon} from '../data/salon'
+import {products} from '../data/products'
+const steps = [
+ ['142141','ご来店','ウェルカムドリンクをお楽しみいただきながら、カウンセリングシートにご記入ください。'],
+ ['counseling','カウンセリング','お悩みを丁寧にお伺いし、お肌やお身体の状態を確認します。'],
+ ['142200','オーダーメイド施術','その日のあなたに合わせて施術します。力加減のお好みも気軽にお伝えください。'],
+ ['after-counseling','施術後のご相談','アフタードリンクをお出しし、施術後の状態やご自宅でのホームケアについてお伝えします。']
+]
+---
+<section class="section wrap" id="flow">
+  <div class="center rise"><p class="label">First Visit</p><h2>はじめてのお客様へ</h2></div>
+  <ol class="steps">{steps.map(([image,title,body],i)=>
+    <li class="rise"><em>Step 0{i+1}</em><div class="step-image"><Photo id={image} sizes="(max-width:760px) 42vw, 22vw"/></div><h3>{title}</h3><p>{body}</p></li>)}</ol>
+  <aside class="notice"><strong>施術を受けられる前に</strong><p>妊娠中の方、通院中・持病のある方、お肌に強い炎症がある方などは、安全のため事前にご相談ください。</p></aside>
+</section>
+<section class="mist section">
+  <div class="split wrap staff">
+    <div class="rise"><p class="label">Our Staff</p><h2>確かな技術と、<br/>あなたに寄り添う気持ち。</h2>
+      <p>エステ・マッサージ施術歴13年以上のスタッフが3名在籍しています。お身体やお肌で気になっていること、施術中の過ごし方など、どんな小さなことでもお聞かせください。</p>
+      <h3>Award & Qualification</h3>
+      <ul><li>{salon.award}</li><li>AEAJアロマテラピー検定1級 取得</li><li>ドクターソワ（DR.SOIE）ディプロマ 取得</li></ul>
+    </div>
+    <Photo class="reveal" id="142145" alt="お顔を両手で包むスタッフの手技"/>
+  </div>
+</section>
+<section id="salon" class="section wrap">
+  <div class="center rise"><p class="label">Our Salon</p><h2>誰にも気兼ねなく、<br/>自分を労わるひとときを。</h2></div>
+  <div class="salon-grid reveal">
+    <Photo id="142207" alt="施術室とドレッサー"/><Photo id="142135" alt="フットバス"/><Photo id="142148" alt="アロマオイル"/>
+  </div>
+  <div id="kids" class="split">
+    <Photo id="142216" alt="お子様用のマットとおもちゃ"/>
+    <div class="rise"><h3>ママにも、ほっとひと息つける時間を。</h3>
+      <p>fuwariはお子様連れでのご来店も歓迎しております。毎日の家事や育児で、自分の時間がなかなか取れない方も、どうぞ気兼ねなくお越しください。</p>
+      <p class="note">男性のお客様は、女性のお客様からのご紹介に限り、ご利用を承っております。</p>
+    </div>
+  </div>
+</section>
+<section class="section products split">
+  <div class="rise">
+    <p class="label">Home Care</p><h2>サロンでの心地よさを、<br/>毎日の暮らしにも。</h2>
+    <h3>お取り扱い商品</h3>
+    <p>{products.join(' ／ ')} など</p>
+    <a class="button pale product-inquiry" href={salon.line}>
+      <Icon name="line"/>商品についてLINEで相談
+    </a>
+    <div class="arrows"><button aria-label="前の商品写真"><Icon name="arrow"/></button><button aria-label="次の商品写真"><Icon name="arrow"/></button></div>
+  </div>
+  <div class="rail" tabindex="0" aria-label="商品ギャラリー">
+    <Photo id="142122" alt="サロンで取り扱うスキンケア用品"/><Photo id="142130" alt="IZM酵素ドリンク"/><Photo id="home-care" alt="ご自宅でのスキンケアのイメージ"/>
+  </div>
+</section>
