@@ -48,7 +48,7 @@ const schema = {
     if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       const root = document.documentElement
       root.setAttribute('data-page-loading','')
-      window.setTimeout(() => root.removeAttribute('data-page-loading'), 2800)
+      window.setTimeout(() => root.removeAttribute('data-page-loading'), 6000)
       window.addEventListener('pageshow', event => {
         if (event.persisted) root.removeAttribute('data-page-loading')
       })

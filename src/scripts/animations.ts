@@ -6,12 +6,12 @@ gsap.registerPlugin(ScrollTrigger)
 
 const page = document.documentElement
 const hasLoader = page.hasAttribute('data-page-loading')
-const minimumLoadingTime = 1400
-const heroImageDeadline = 2300
+const minimumLoadingTime = 3200
+const heroImageDeadline = 4200
 const wait = (duration:number)=>new Promise<void>(resolve=>window.setTimeout(resolve,duration))
 const pageReveal = hasLoader
   ? Promise.all([
-      wait(Math.max(0,minimumLoadingTime-performance.now())),
+      wait(minimumLoadingTime),
       Promise.race([
         document.querySelector<HTMLImageElement>('.slides img')?.decode().catch(()=>{}) ?? Promise.resolve(),
         wait(Math.max(0,heroImageDeadline-performance.now())),
